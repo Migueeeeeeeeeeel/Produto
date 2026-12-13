@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprender a Aprender – Técnicas de estudo baseadas em evidências</title>
+<meta name="description" content="Livro didático com técnicas de estudo comprovadas cientificamente: prática de recuperação, repetição espaçada, prática intercalada e mais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#F7FAFB; --card:#FFFFFF; --line:#D5E2E8; --text:#1B2A33; --text2:#2A3A44; --muted:#566872;
+  --primary:#0B4F6C; --heading:#0B4F6C; --accent:#E08E0B; --track:#E3ECF0; --bar-grey:#8A9BA5; --bar-main:#0B4F6C;
+  --tag-green-bg:#DDF0E1; --tag-green:#1B5E20; --tag-amber-bg:#FFE8BF; --tag-amber:#6B4200;
+  --note-bg:#FFF4DE; --note-text:#3A2A00; --hero-sub:#DCEBF2; --hero-kicker:#F6C26B;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0E171C; --card:#16242B; --line:#2B3E48; --text:#E6EEF2; --text2:#C9D8DF; --muted:#9DB0BA;
+    --primary:#0B4F6C; --heading:#8CCBE6; --track:#243640; --bar-grey:#6F838E; --bar-main:#5BB5DC;
+    --tag-green-bg:#1F3D27; --tag-green:#A5DCAE; --tag-amber-bg:#4A3510; --tag-amber:#F6D390;
+    --note-bg:#3A2D12; --note-text:#F6E3BC;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto}
+section{padding:56px 24px}
+h1,h2,h3{margin:0}
+h2{font-size:clamp(28px,4vw,36px);line-height:1.15;font-weight:800;color:var(--heading)}
+p{margin:0}
+
+/* hero */
+.hero{background:var(--primary);color:#fff;padding:96px 24px 88px}
+.hero .wrap{display:flex;flex-direction:column;gap:24px}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--hero-kicker)}
+.hero h1{font-size:clamp(40px,7vw,68px);line-height:1.05;font-weight:800;max-width:760px}
+.hero p{font-size:clamp(18px,2.4vw,22px);line-height:1.5;max-width:680px;color:var(--hero-sub)}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:8px;font-weight:700;font-size:17px;text-decoration:none;transition:opacity .15s}
+.btn:hover{opacity:.88}
+.btn.primary{background:var(--accent);color:#1B1200}
+.btn.ghost{border:2px solid #fff;color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--hero-kicker);outline-offset:3px}
+
+/* números */
+.stats{display:flex;flex-wrap:wrap;gap:20px}
+.stat{flex:1 1 220px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px}
+.stat b{display:block;font-size:48px;font-weight:800;color:var(--heading);line-height:1.1}
+.stat span{display:block;font-size:16px;color:var(--text2);margin-top:6px}
+
+/* problema */
+.problem{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.problem .txt{flex:1 1 380px;display:flex;flex-direction:column;gap:14px}
+.problem .txt p{font-size:18px;line-height:1.6;color:var(--text2)}
+.problem .txt .src{font-size:14px;color:var(--muted)}
+.bars{flex:1 1 380px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:22px}
+.bar-row .lab{display:flex;justify-content:space-between;font-size:16px;font-weight:500;margin-bottom:8px}
+.track{background:var(--track);border-radius:6px;height:20px}
+.fill{height:20px;border-radius:6px}
+
+/* métodos */
+.methods{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.methods .wrap{display:flex;flex-direction:column;gap:32px}
+.methods .intro{display:flex;flex-direction:column;gap:10px;max-width:700px}
+.methods .intro p,.methods>.wrap>p{font-size:18px;line-height:1.6;color:var(--text2)}
+.cards{display:flex;flex-wrap:wrap;gap:20px}
+.card{flex:1 1 300px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px}
+.tag.alta{background:var(--tag-green-bg);color:var(--tag-green)}
+.tag.mod{background:var(--tag-amber-bg);color:var(--tag-amber)}
+.card h3{font-size:22px;color:var(--heading)}
+.card .d{font-size:15px;line-height:1.55;color:var(--text2)}
+.card .s{font-size:13px;color:var(--muted)}
+
+/* conteúdo */
+.content .wrap{display:flex;flex-direction:column;gap:28px}
+.cols{display:flex;flex-wrap:wrap;gap:20px}
+.col{flex:1 1 300px;display:flex;flex-direction:column;gap:10px;font-size:16px;color:var(--text2)}
+.col b{color:var(--heading);font-size:18px}
+
+/* aviso e rodapé */
+.note{background:var(--note-bg);border-left:6px solid var(--accent);border-radius:8px;padding:22px 26px;font-size:15px;line-height:1.6;color:var(--note-text)}
+footer{background:var(--primary);color:#DCEBF2;padding:32px 24px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer b{color:#fff}
+@media (max-width:600px){section{padding:44px 20px}.hero{padding:72px 20px 64px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">LIVRO DIDÁTICO · TÉCNICAS DE ESTUDO</div>
+    <h1>Aprender a Aprender</h1>
+    <p>Um guia baseado em evidências científicas para estudar com mais eficiência: menos horas perdidas relendo, mais conteúdo que fica na memória.</p>
+    <div class="btns">
+      <a class="btn primary" href="#metodos">Ver os métodos</a>
+      <a class="btn ghost" href="#conteudo">O que há no livro</a>
+      <!-- Quando tiver o PDF hospedado, descomente e ajuste o link:
+      <a class="btn ghost" href="Aprender_a_Aprender.pdf" download>Baixar o PDF</a> -->
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap stats">
+      <div class="stat"><b>13</b><span>capítulos, do funcionamento da memória ao plano de estudo</span></div>
+      <div class="stat"><b>36</b><span>páginas em PDF, com exercícios, glossário e modelos</span></div>
+      <div class="stat"><b>50</b><span>referências científicas citadas ao longo do texto</span></div>
+      <div class="stat"><b>3</b><span>níveis de evidência (alta, moderada, limitada) para cada técnica</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap problem">
+      <div class="txt">
+        <h2>A maioria estuda do jeito que rende menos</h2>
+        <p>Em um levantamento clássico com universitários norte-americanos, quase todos diziam reler o material. Quase ninguém se testava. A pesquisa mostra justamente o contrário do que a intuição sugere.</p>
+        <p class="src">Fonte: Karpicke, Butler e Roediger (2009), <i>Memory</i>.</p>
+      </div>
+      <div class="bars" role="img" aria-label="Gráfico de barras: cerca de 84% releem o material e cerca de 11% praticam recuperação">
+        <div class="bar-row"><div class="lab"><span>Releem o material</span><b>≈ 84%</b></div><div class="track"><div class="fill" style="width:84%;background:var(--bar-grey)"></div></div></div>
+        <div class="bar-row"><div class="lab"><span>Praticam recuperação (se testam)</span><b>≈ 11%</b></div><div class="track"><div class="fill" style="width:11%;background:var(--bar-main)"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="methods" id="metodos">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Métodos com respaldo científico</h2>
+        <p>Cada técnica do livro é explicada com o experimento que a sustenta e transformada em passos práticos.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="tag alta">EVIDÊNCIA ALTA</span>
+          <h3>Prática de recuperação</h3>
+          <p class="d">Estudar se testando. Uma semana depois, quem praticou recuperação lembrou em torno de <b>60%</b> do conteúdo, contra cerca de <b>40%</b> de quem apenas releu.</p>
+          <p class="s">Roediger e Karpicke (2006)</p>
+        </article>
+        <article class="card">
+          <span class="tag alta">EVIDÊNCIA ALTA</span>
+          <h3>Repetição espaçada</h3>
+          <p class="d">Dividir o estudo em várias sessões vence a maratona. Uma revisão de <b>centenas de experimentos</b> confirma o efeito, e o livro traz a regra prática dos intervalos.</p>
+          <p class="s">Cepeda et al. (2006, 2008)</p>
+        </article>
+        <article class="card">
+          <span class="tag mod">EVIDÊNCIA MODERADA</span>
+          <h3>Prática intercalada</h3>
+          <p class="d">Misturar tipos de problema. Em um teste após uma semana, o grupo intercalado acertou cerca de <b>63%</b>, contra <b>20%</b> do grupo que treinou um tipo por vez.</p>
+          <p class="s">Rohrer e Taylor (2007)</p>
+        </article>
+      </div>
+      <p>Também no livro: autoexplicação, exemplos resolvidos, recursos visuais, leitura ativa, sono, foco e um capítulo para desmontar mitos como os “estilos de aprendizagem”.</p>
+    </div>
+  </section>
+
+  <section class="content" id="conteudo">
+    <div class="wrap">
+      <h2>O que você encontra no livro</h2>
+      <div class="cols">
+        <div class="col"><b>Fundamentos</b><div>1. Como a memória funciona</div><div>2. As ilusões que nos enganam ao estudar</div></div>
+        <div class="col"><b>Técnicas principais</b><div>3. Prática de recuperação</div><div>4. Repetição espaçada</div><div>5. Prática intercalada</div><div>6. Elaboração, autoexplicação e ensino</div><div>7. Exemplos resolvidos e prática deliberada</div><div>8. Recursos visuais, mapas e mnemônicos</div><div>9. Leitura ativa e anotações</div></div>
+        <div class="col"><b>Corpo, foco e prática</b><div>10. Sono, exercício e saúde</div><div>11. Atenção, motivação e procrastinação</div><div>12. Mitos populares sobre aprender</div><div>13. Montando o seu sistema de estudo</div><div style="margin-top:6px">Apêndices: resumo de uma página, planejamento semanal, glossário e referências.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap note"><b>Um aviso honesto.</b> A ciência da aprendizagem descreve efeitos médios: teste as técnicas e adapte ao seu caso. O livro é educacional e não substitui avaliação profissional em caso de dificuldades de aprendizagem ou ansiedade intensa.</div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><b>Aprender a Aprender</b><span>Estudar melhor é uma habilidade que se treina.</span></div>
+</footer>
+
+</body>
+</html>
